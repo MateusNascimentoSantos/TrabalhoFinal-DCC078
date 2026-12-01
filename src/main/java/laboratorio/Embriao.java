@@ -1,11 +1,15 @@
 package laboratorio;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Embriao {
 
     private String raca;
     private String sexo;
     private EstadoEmbriao estado;
     private MatrizReceptora receptora;
+    private List<Observador> observadores = new ArrayList<Observador>();
 
     public Embriao(String raca) {
         this.raca = raca;
@@ -13,13 +17,14 @@ public class Embriao {
         this.estado = EmbriaoDisponivel.getInstance();
     }
 
-    public EmbriaoMemento salvarEstado() {
-        return new EmbriaoMemento(this.estado, this.receptora);
+    public void adicionarObservador(Observador observador) {
+        this.observadores.add(observador);
     }
 
-    public void restaurarEstado(EmbriaoMemento memento) {
-        this.estado = memento.getEstado();
-        this.receptora = memento.getReceptora();
+    public void notificar() {
+        for (Observador observador : observadores) {
+            observador.atualizar(this);
+        }
     }
 
     public boolean congelar() {
@@ -32,6 +37,16 @@ public class Embriao {
 
     public boolean transferir() {
         return this.estado.transferir(this);
+    }
+
+    public EmbriaoMemento salvarEstado() {
+        return new EmbriaoMemento(this.estado, this.receptora);
+    }
+
+    public void restaurarEstado(EmbriaoMemento memento) {
+        this.estado = memento.getEstado();
+        this.receptora = memento.getReceptora();
+        this.notificar();
     }
 
     public String getRaca() {
@@ -56,6 +71,7 @@ public class Embriao {
 
     public void setEstado(EstadoEmbriao estado) {
         this.estado = estado;
+        this.notificar();
     }
 
     public MatrizReceptora getReceptora() {

@@ -17,6 +17,7 @@ public class LaboratorioFacade {
                 .addIndicador(new TaxaConversaoEmEmbrioes(), projeto)
                 .addLinha("Oocitos: " + projeto.getNOocitos())
                 .addLinha("Embrioes: " + projeto.getNEmbrioes())
+                .addLinha("Transferidos: " + projeto.getNTransferidos())
                 .build();
     }
 }

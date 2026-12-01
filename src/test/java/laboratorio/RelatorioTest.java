@@ -27,7 +27,8 @@ class RelatorioTest {
                 "Taxa de oocitos viaveis: 0.75\n" +
                 "Taxa de conversao em embrioes: 0.25\n" +
                 "Oocitos: 16\n" +
-                "Embrioes: 3\n", relatorio.getTexto());
+                "Embrioes: 3\n" +
+                "Transferidos: 0\n", relatorio.getTexto());
     }
 
     @Test

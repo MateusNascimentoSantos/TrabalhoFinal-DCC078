@@ -1,6 +1,6 @@
 package laboratorio;
 
-public class Projeto {
+public class Projeto implements Observador {
 
     private Cliente cliente;
     private MatrizDoadora doadora;
@@ -8,11 +8,18 @@ public class Projeto {
     private int nOocitos;
     private int nOocitosViaveis;
     private int nEmbrioes;
+    private int nTransferidos;
 
     public Projeto(Cliente cliente, MatrizDoadora doadora) {
         this.cliente = cliente;
         this.doadora = doadora;
         this.ativo = true;
+    }
+
+    public void atualizar(Embriao embriao) {
+        if (embriao.getEstado().getEstado().equals("Transferido")) {
+            this.nTransferidos++;
+        }
     }
 
     public void somarOocitos(int total, int viaveis) {
@@ -62,5 +69,9 @@ public class Projeto {
 
     public int getNEmbrioes() {
         return nEmbrioes;
+    }
+
+    public int getNTransferidos() {
+        return nTransferidos;
     }
 }
