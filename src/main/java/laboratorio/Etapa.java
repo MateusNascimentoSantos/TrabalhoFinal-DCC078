@@ -4,6 +4,7 @@ public abstract class Etapa {
 
     private Projeto projeto;
     private String data;
+    private Validacao validacao;
     private boolean registrada;
 
     public Etapa(Projeto projeto, String data) {
@@ -13,6 +14,9 @@ public abstract class Etapa {
 
     public void executar() {
         this.validarComum();
+        if (this.validacao != null) {
+            this.validacao.verificar(this);
+        }
         this.validar();
         this.aplicar();
         this.registrada = true;
@@ -53,6 +57,14 @@ public abstract class Etapa {
 
     public void setData(String data) {
         this.data = data;
+    }
+
+    public Validacao getValidacao() {
+        return validacao;
+    }
+
+    public void setValidacao(Validacao validacao) {
+        this.validacao = validacao;
     }
 
     public boolean isRegistrada() {
