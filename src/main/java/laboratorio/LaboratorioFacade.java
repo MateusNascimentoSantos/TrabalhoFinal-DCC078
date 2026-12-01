@@ -9,4 +9,14 @@ public class LaboratorioFacade {
         etapa.setValidacao(projetoAtivo);
         etapa.executar();
     }
+
+    public static Relatorio relatorioDoProjeto(Projeto projeto) {
+        RelatorioBuilder builder = new RelatorioBuilder();
+        return builder.setTitulo("Projeto de " + projeto.getCliente().getNome())
+                .addIndicador(new TaxaOocitosViaveis(), projeto)
+                .addIndicador(new TaxaConversaoEmEmbrioes(), projeto)
+                .addLinha("Oocitos: " + projeto.getNOocitos())
+                .addLinha("Embrioes: " + projeto.getNEmbrioes())
+                .build();
+    }
 }
