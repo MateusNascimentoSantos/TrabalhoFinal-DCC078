@@ -13,6 +13,15 @@ public class Embriao {
         this.estado = EmbriaoDisponivel.getInstance();
     }
 
+    public EmbriaoMemento salvarEstado() {
+        return new EmbriaoMemento(this.estado, this.receptora);
+    }
+
+    public void restaurarEstado(EmbriaoMemento memento) {
+        this.estado = memento.getEstado();
+        this.receptora = memento.getReceptora();
+    }
+
     public boolean congelar() {
         return this.estado.congelar(this);
     }
