@@ -14,7 +14,8 @@ class CadastroTest {
     @BeforeEach
     void setUp() {
         cliente = new Cliente("Haras Boa Vista", "34 99712-8890");
-        doadora = new MatrizDoadora("Estrela da Manha", "Quarto de Milha");
+        doadora = new MatrizDoadora("Estrela da Manha", "Quarto de Milha",
+                new LaudoAdapter(new LaudoLaboratorio("AIE", "NEG", 120)));
         projeto = new Projeto(cliente, doadora);
     }
 

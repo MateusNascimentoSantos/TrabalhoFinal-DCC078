@@ -12,7 +12,8 @@ class TaxaTest {
     @BeforeEach
     void setUp() {
         Cliente cliente = new Cliente("Haras Boa Vista", "34 99712-8890");
-        MatrizDoadora doadora = new MatrizDoadora("Estrela da Manha", "Quarto de Milha");
+        ILaudo laudo = new LaudoAdapter(new LaudoLaboratorio("AIE", "NEG", 120));
+        MatrizDoadora doadora = new MatrizDoadora("Estrela da Manha", "Quarto de Milha", laudo);
         projeto = new Projeto(cliente, doadora);
         projeto.somarOocitos(16, 12);
         projeto.somarEmbrioes(3);

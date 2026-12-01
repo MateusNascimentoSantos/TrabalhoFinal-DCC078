@@ -4,10 +4,12 @@ public class MatrizDoadora {
 
     private String nome;
     private String raca;
+    private ILaudo laudo;
 
-    public MatrizDoadora(String nome, String raca) {
+    public MatrizDoadora(String nome, String raca, ILaudo laudo) {
         this.nome = nome;
         this.raca = raca;
+        this.laudo = laudo;
     }
 
     public String getNome() {
@@ -24,5 +26,13 @@ public class MatrizDoadora {
 
     public void setRaca(String raca) {
         this.raca = raca;
+    }
+
+    public ILaudo getLaudo() {
+        return laudo;
+    }
+
+    public void setLaudo(ILaudo laudo) {
+        this.laudo = laudo;
     }
 }
