@@ -4,6 +4,7 @@ public abstract class Etapa {
 
     private Projeto projeto;
     private String data;
+    private boolean registrada;
 
     public Etapa(Projeto projeto, String data) {
         this.projeto = projeto;
@@ -14,6 +15,15 @@ public abstract class Etapa {
         this.validarComum();
         this.validar();
         this.aplicar();
+        this.registrada = true;
+    }
+
+    public void cancelar() {
+        if (!this.registrada) {
+            throw new IllegalArgumentException("Etapa nao registrada");
+        }
+        this.desfazer();
+        this.registrada = false;
     }
 
     public void validarComum() {
@@ -27,6 +37,7 @@ public abstract class Etapa {
 
     public abstract void validar();
     public abstract void aplicar();
+    public abstract void desfazer();
 
     public Projeto getProjeto() {
         return projeto;
@@ -42,5 +53,9 @@ public abstract class Etapa {
 
     public void setData(String data) {
         this.data = data;
+    }
+
+    public boolean isRegistrada() {
+        return registrada;
     }
 }

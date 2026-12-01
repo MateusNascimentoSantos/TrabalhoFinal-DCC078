@@ -46,6 +46,10 @@ public class FIV extends Etapa {
         this.getProjeto().somarEmbrioes(this.embrioes.size());
     }
 
+    public void desfazer() {
+        this.getProjeto().somarEmbrioes(-this.embrioes.size());
+    }
+
     public MatrizDoadora getMae() {
         return mae;
     }

@@ -89,6 +89,30 @@ class EtapaTest {
     }
 
     @Test
+    void deveEstornarAAspiracaoDevolvendoOsContadores() {
+        Aspiracao aspiracao = new Aspiracao(projeto, "10/03/2026");
+        aspiracao.addOocito(new Oocito(projeto.getDoadora(), true));
+        aspiracao.addOocito(new Oocito(projeto.getDoadora(), false));
+        aspiracao.executar();
+
+        aspiracao.cancelar();
+
+        assertEquals(0, projeto.getNOocitos());
+        assertEquals(0, projeto.getNOocitosViaveis());
+    }
+
+    @Test
+    void naoDeveCancelarEtapaNaoRegistrada() {
+        try {
+            new Aspiracao(projeto, "10/03/2026").cancelar();
+            fail();
+        }
+        catch (IllegalArgumentException e) {
+            assertEquals("Etapa nao registrada", e.getMessage());
+        }
+    }
+
+    @Test
     void naoDeveRegistrarFIVSemEmbrioes() {
         try {
             new FIV(projeto, "11/03/2026", pai, 12).executar();

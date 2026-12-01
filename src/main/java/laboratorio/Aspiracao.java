@@ -35,6 +35,10 @@ public class Aspiracao extends Etapa {
         this.getProjeto().somarOocitos(this.oocitos.size(), this.getTotalViaveis());
     }
 
+    public void desfazer() {
+        this.getProjeto().somarOocitos(-this.oocitos.size(), -this.getTotalViaveis());
+    }
+
     public List<Oocito> getOocitos() {
         return oocitos;
     }
