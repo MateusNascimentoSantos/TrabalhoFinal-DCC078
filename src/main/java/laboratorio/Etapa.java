@@ -1,0 +1,46 @@
+package laboratorio;
+
+public abstract class Etapa {
+
+    private Projeto projeto;
+    private String data;
+
+    public Etapa(Projeto projeto, String data) {
+        this.projeto = projeto;
+        this.data = data;
+    }
+
+    public void executar() {
+        this.validarComum();
+        this.validar();
+        this.aplicar();
+    }
+
+    public void validarComum() {
+        if (this.projeto == null) {
+            throw new IllegalArgumentException("Projeto invalido");
+        }
+        if (this.data == null) {
+            throw new IllegalArgumentException("Data invalida");
+        }
+    }
+
+    public abstract void validar();
+    public abstract void aplicar();
+
+    public Projeto getProjeto() {
+        return projeto;
+    }
+
+    public void setProjeto(Projeto projeto) {
+        this.projeto = projeto;
+    }
+
+    public String getData() {
+        return data;
+    }
+
+    public void setData(String data) {
+        this.data = data;
+    }
+}
